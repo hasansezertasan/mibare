@@ -75,7 +75,7 @@ style = [
   "mypy==2.4.0",
   "pylint==4.0.6",
   "pyrefly==1.2.0",
-  "ruff==0.16.1",
+  "ruff==0.17.8",
   "slotscheck==0.21.0",
   "sphinx-lint==1.0.2",
   "taplo==0.9.3",
@@ -423,6 +423,10 @@ convention = "pep257"
 # Tests legitimately use asserts/magic values, reach into package internals, and
 # don't need return-value documentation on their fixtures and helpers.
 "tests/**/*.py" = ["S101", "PLR2004", "PLC2701", "DOC201"]
+# The suite-wide host-platform pin must be an autouse fixture: pytest computes a
+# test's fixtures before ``pytest_collection_modifyitems`` runs, so a marker added
+# there would not apply it. Scoped to this file only.
+"tests/conftest.py" = ["pytest-fixture-autouse"]
 # Documentation examples are importable modules tested by
 # ``tests/test_docs_examples.py``; they are not application packages.
 "docs/examples/**/*.py" = ["INP001"]
