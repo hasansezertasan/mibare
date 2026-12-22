@@ -22,8 +22,10 @@ from mibare.core.mise import (
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
+pytestmark = pytest.mark.usefixtures("_clean_passthrough_environment")
 
-@pytest.fixture(autouse=True)
+
+@pytest.fixture
 def _clean_passthrough_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     """Start every test without the variables that reach mise.
 
